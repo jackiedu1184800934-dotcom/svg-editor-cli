@@ -7,7 +7,7 @@
 | 内核 | 46 → 31 | 1107 → 926 | 381 → 350 | -31 |
 | 装配处 | 1 → 5 | 14 → 194 | 1 → 94 | +93 |
 | 插件 | 0 → 34 | 0 → 425 | 0 → 145 | +145 |
-| VS Code | 0 → 4 | 0 → 81 | 0 → 24 | +24 |
+| VS Code | 0 → 4 | 0 → 115 | 0 → 29 | +29 |
 | DSH | 0 → 3 | 0 → 70 | 0 → 34 | +34 |
 | CLI 合计 | 47 → 70 | 1121 → 1545 | 382 → 589 | +207 |
 
@@ -88,7 +88,7 @@
 | `src/plugins/star/index.ts` | 插件 | 注册 star 扩展 | 6 | 1 |
 | `src/plugins/stats/Stats.ts` | 插件 | 按 DFS 首次出现顺序统计 | 16 | 5 |
 | `src/plugins/stats/index.ts` | 插件 | 注册 stats 扩展 | 11 | 2 |
-| `vscode-svg/src/Outline.ts` | VS Code | 从 XML 提取符号和位置 | 41 | 15 |
+| `vscode-svg/src/Outline.ts` | VS Code | 从 XML 提取符号和位置 | 75 | 20 |
 | `vscode-svg/src/SvgBadges.ts` | VS Code | 文件标记 | 11 | 4 |
 | `vscode-svg/src/SvgSymbols.ts` | VS Code | 适配文档符号 | 18 | 4 |
 | `vscode-svg/src/extension.ts` | VS Code | 注册 VS Code 功能 | 11 | 1 |
