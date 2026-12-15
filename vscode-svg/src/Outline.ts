@@ -8,34 +8,68 @@ export interface Entry {
   children: Entry[];
 }
 
-/** The XML parser owns structure and IDs. Measure ranges in the original UTF-16 text. */
+interface TagRange {
+  start: number;
+  end: number;
+}
+
+const sections = [['<!--', '-->'], ['<![CDATA[', ']]>'], ['<?', '?>']] as const;
+
+/** Read only element boundaries. Keep offsets in the original UTF-16 text. */
+function scanTags(source: string): TagRange[] {
+  const tags: TagRange[] = [];
+  // Sticky match at the current '<'. A quoted '>' does not close a tag.
+  const element = /<(?:[^"'<>]|"[^"<]*"|'[^'<]*')+>/y;
+  let cursor = 0;
+  while (cursor < source.length) {
+    const start = source.indexOf('<', cursor);
+    if (start < 0) break;
+
+    // Skip whole regions so examples inside them cannot act as tags or declarations.
+    const section = sections.find(([prefix]) => source.startsWith(prefix, start));
+    if (section) {
+      const [prefix, terminator] = section;
+      const end = source.indexOf(terminator, start + prefix.length);
+      if (end < 0) throw Error('unterminated XML section');
+      cursor = end + terminator.length;
+      continue;
+    }
+
+    // Remaining markup declarations (including DTDs and entities) never reach the DOM.
+    if (source.startsWith('<!', start)) throw Error('unsupported declaration');
+    element.lastIndex = start;
+    if (!element.test(source)) throw Error('incomplete tag');
+    cursor = element.lastIndex;
+    tags.push({ start, end: cursor });
+  }
+  return tags;
+}
+
 export class Outline {
   parse(source: string): Entry[] {
-    if (/<!DOCTYPE|<!ENTITY/i.test(source)) return [];
     try {
+      const tags = scanTags(source);
       const xml = new DOMParser({onError: (_level, message) => { throw Error(message); }})
         .parseFromString(source.replace(/^\uFEFF/, ''), 'image/svg+xml');
       if (xml.documentElement?.localName !== 'svg') return [];
-      // The DOM normalizes line endings and has no closing-tag locations. Skip comments,
-      // CDATA and processing instructions, and keep quoted '>' inside a single tag.
-      const tokens = source.matchAll(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<(?:[^"'<>]|"[^"]*"|'[^']*')+>/g);
-      const tagToken = () => {
-        for (const token of tokens) {
-          if (!/^<[!?]/.test(token[0])) return token;
-        }
-        throw Error('missing tag');
+
+      // The DOM owns hierarchy and IDs, but normalizes newlines and lacks end offsets.
+      let index = 0;
+      const nextTag = (prefix: string): TagRange => {
+        const tag = tags[index++];
+        if (!tag || !source.startsWith(prefix, tag.start)) throw Error('tag mismatch');
+        return tag;
       };
       const visit = (node: Element): Entry => {
-        const open = tagToken(), tag = node.tagName;
-        if (!open[0].startsWith('<' + tag)) throw Error('missing source position');
+        const tag = node.tagName;
+        const open = nextTag('<' + tag);
         const children = Array.from(node.childNodes).filter((x): x is Element => x.nodeType === 1).map(visit);
-        const last = open[0].endsWith('/>') ? open : tagToken();
-        if (last !== open && !last[0].startsWith('</' + tag)) throw Error('missing closing tag');
+        const last = source[open.end - 2] === '/' ? open : nextTag('</' + tag);
         const id = node.getAttribute('id');
-        return {name: id ? tag + '#' + id : tag, start: open.index, length: tag.length,
-          end: last.index + last[0].length, children};
+        return { name: id ? tag + '#' + id : tag, start: open.start, end: last.end, length: tag.length, children };
       };
-      return [visit(xml.documentElement)];
+      const root = visit(xml.documentElement);
+      return index === tags.length ? [root] : [];
     } catch { return []; } // A subsequent edit triggers a fresh parse.
   }
 }
