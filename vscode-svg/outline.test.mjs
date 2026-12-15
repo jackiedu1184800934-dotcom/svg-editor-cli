@@ -32,3 +32,57 @@ test('source ranges include attributes and closing tags across BOM, CRLF, CDATA 
   assert.equal(slice(g.children[1]),"<rect width='5' />");
   assert.equal(g.children[0].name,'text#标题');
 });
+
+function outlineNames(entries) {
+  return entries.map(({ name, children }) => [name, ...outlineNames(children)]);
+}
+
+test('a DOCTYPE example in a comment leaves only the real group under svg', () => {
+  const xml = '<svg><!-- <!DOCTYPE svg> --><g id="flow"/></svg>';
+  assert.deepEqual(outlineNames(parser.parse(xml)), [['svg', ['g#flow']]]);
+});
+
+test('an ENTITY example in CDATA leaves the text element without a synthetic ID', () => {
+  const xml = '<svg><text><![CDATA[<!ENTITY demo>]]></text></svg>';
+  assert.deepEqual(outlineNames(parser.parse(xml)), [['svg', ['text']]]);
+});
+
+test('box elements retain their XML hierarchy and source ranges with Chinese comments and CRLF', () => {
+  const rect = '<rect id="n1-rect" width="160" height="60"/>';
+  const label = '<text id="n1-label">开始</text>';
+  for (const newline of ['\n', '\r\n']) {
+    const group = [
+      '<g id="n1" data-kind="box">',
+      `    ${rect}`,
+      `    ${label}`,
+      '  </g>'
+    ].join(newline);
+    const xml = [
+      '<svg>',
+      '  <!-- 复合图形',
+      '       矩形和文字属于同一组 -->',
+      `  ${group}`,
+      '</svg>'
+    ].join(newline);
+    const entries = parser.parse(xml);
+    assert.deepEqual(outlineNames(entries), [['svg', ['g#n1', ['rect#n1-rect'], ['text#n1-label']]]]);
+    const [root] = entries;
+    const [g] = root.children;
+    const slice = ({ start, end }) => xml.slice(start, end);
+    assert.equal(slice(root), xml);
+    assert.equal(slice(g), group);
+    assert.deepEqual(g.children.map(slice), [rect, label]);
+  }
+});
+
+test('real declarations and incomplete XML clear the outline until the next valid edit', () => {
+  const valid = '<svg><g id="flow"/></svg>';
+  for (const xml of [
+    '<!DOCTYPE svg><svg/>',
+    '<!DOCTYPE svg [<!ENTITY demo "开始">]><svg><text>&demo;</text></svg>',
+    '<svg><g id="flow"/>'
+  ]) {
+    assert.deepEqual(parser.parse(xml), [], xml);
+    assert.deepEqual(outlineNames(parser.parse(valid)), [['svg', ['g#flow']]]);
+  }
+});
