@@ -23,6 +23,7 @@ export class Registry {
         else if (pending[category].has(key) || this.#active[category].has(key))
           invalid = `duplicate registration: ${category}/${key}`;
         else if (!value || required[category].some(k => typeof Reflect.get(value,k) !== 'function')
+            || (category==='decorators' && !['undefined','function'].includes(typeof Reflect.get(value,'prepare')))
             || ((category==='commands'||category==='shapes') && typeof Reflect.get(value,'usage') !== 'string'))
           invalid = `invalid extension: ${category}/${key}`;
         if (invalid) throw Error(invalid);
