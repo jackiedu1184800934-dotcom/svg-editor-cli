@@ -1,5 +1,7 @@
 # Lab2 插件实践与 SVG 编辑器重构
 
+**组内协作**　[三组分工与任务认领](doc/team/README.md) · [每个双人组交回一份 PR](doc/team/submission.md)
+
 同一个 SVG 编辑器从 [Phase 1 的 final](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/tree/final) 演进到 [本次 p2](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/tree/p2)。开发版本在 [lab2](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/tree/lab2)。课程附件将这次任务称为 Lab1 Phase 2。组号与成员名单由课程提交版单独填写，公开版按答辩段号组织。
 
 | 部分 | Git 仓库目录 | 可核对的材料 |
