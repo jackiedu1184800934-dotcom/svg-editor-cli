@@ -2,102 +2,132 @@ npm notice run svg-editor-cli@0.1.0 test
 npm notice run npm run build && node --test test/*.test.mjs && npm run test:svg && npm run test:dsh
 npm notice run svg-editor-cli@0.1.0 build
 npm notice run tsc -p tsconfig.json && node tools/manifests.mjs
-✔ interactive REPL shows svg> prompts and continues after an error (7.559125ms)
-✔ real CLI replays the assignment flowchart transcript (184.806833ms)
-✔ real CLI replays the assignment session transcript (176.275709ms)
-✔ a long deterministic edit sequence restores every prior state then replays exactly (69.157125ms)
-✔ attribute whitelist and decimal/Unicode geometry are checked for every concrete type (6.60025ms)
-✔ production classes use one class per file with matching file names (11.802375ms)
-✔ all production imports obey the documented layer directions (11.012458ms)
-✔ box registers independently with a fake host (11.809709ms)
-✔ box propagation, nested motion, grouping, structural protections and undo/redo (12.355667ms)
-✔ subtree collisions, serialization, downgrade, invalid input preserves current drawing (7.98075ms)
-✔ comments, hex colors, empty quotes and escaped quotes tokenize correctly (3.26675ms)
-✔ help works before init; required errors and styles are enforced (3.079458ms)
-✔ all edit commands undo and redo as whole transactions (6.921084ms)
-✔ failed commands preserve document, undo stack, redo stack and io lock (5.491875ms)
-✔ overflow halfway through a composite operation rolls back every child (0.458167ms)
-✔ empty host, missing optional providers and wrong extension results (4.676459ms)
-✔ cross-category staging, bad contract and identical registration name in separate slots (1.137667ms)
-✔ single handler touches both parts then fails, preserving current content and both history branches (11.843125ms)
-✔ directory adapter and fake: hidden items, stable sort, empty, unreadable, links (4.902375ms)
-✔ dir alone works before init and retains history and document on success and failure (4.37975ms)
-✔ six concrete shapes implement polymorphic movement, scaling and deep cloning (3.074666ms)
-✔ group uses document order and lowest common parent; nested ungroup restores slots (1.496458ms)
-✔ validation and defensive collections preserve the domain invariants (0.279417ms)
-✔ cross-parent grouping preserves document order and detects descendant cycles (0.369458ms)
-✔ standalone stats with a document double (5.232417ms)
-✔ standalone dir with no editor or builtins (2.433542ms)
-✔ standalone box: handler, defaults and validation without a concrete host (3.562708ms)
-✔ standalone type label needs no box object or second label (1.33875ms)
-✔ standalone saved-state comparison marks ancestors and clears them on undo (29.502042ms)
-✔ star alone: edit, save, modify, undo, redo; ancestor propagation, deletion, isolated instances (30.796458ms)
-✔ box label needs only a type, no box implementation or dirty state (0.323583ms)
-✔ module errors, duplicate, manifest drift and partial activation are isolated in order (31.963625ms)
-✔ code activation also stages, rejects duplicates and closes leaked registration handles (0.928167ms)
-✔ handler conflict, partial failure and compound edit leave undo/redo consistent (8.85475ms)
-✔ import-only package resolves from the config even when cwd differs; null lists roll back (177.431917ms)
-✔ invalid contributes objects and lists fail, omitted ones default to empty (1.713209ms)
-✔ all 32 subsets: disabled commands, shape, attribute, and both labels (61.169083ms)
-✔ dir sees the very same directory on both launches, before init and after read/save elsewhere (253.060208ms)
-✔ nested box, Unicode, XML escapes, whole-group movement and repeated save (108.238416ms)
-✔ stats only: empty, DFS order, nested containers, no history mutation (9.225875ms)
-✔ auto ids reserve later explicit ids and warnings follow document order (22.442166ms)
-✔ all shapes, hierarchy, styles, ids and XML special characters round-trip (2.968ms)
-✔ translate and uniform scale from the assignment normalize nested coordinates (2.361875ms)
-✔ reader rejects duplicate IDs explicitly (1.200125ms)
-✔ reader rejects bad XML explicitly (0.433875ms)
-✔ reader rejects unknown shape explicitly (0.306042ms)
-✔ reader rejects unknown property explicitly (0.854916ms)
-✔ reader rejects external entities explicitly (0.182917ms)
-✔ reader rejects nonfinite number explicitly (0.466625ms)
-✔ reader rejects negative radius explicitly (0.694333ms)
-✔ reader rejects foreign namespace explicitly (0.356209ms)
-✔ reader rejects mismatched viewport explicitly (0.876583ms)
-✔ reader rejects unsupported transform explicitly (0.827583ms)
-✔ reader rejects unexpected root text explicitly (1.150584ms)
-✔ reader rejects unexpected shape text explicitly (0.623333ms)
-✔ real file save/read, default path, I/O barriers and failed I/O are atomic (11.786208ms)
-✔ cli-1 byte equality, code and config (351.528625ms)
-✔ flowchart byte equality, code and config (219.67ms)
-✔ box byte equality, code and config (190.381792ms)
-✔ extra byte equality, code and config (170.021333ms)
-ℹ tests 60
+✔ interactive REPL shows svg> prompts and continues after an error (9.341709ms)
+✔ real CLI replays the assignment flowchart transcript (144.2015ms)
+✔ real CLI replays the assignment session transcript (139.376916ms)
+✔ a long deterministic edit sequence restores every prior state then replays exactly (35.432542ms)
+✔ attribute whitelist and decimal/Unicode geometry are checked for every concrete type (3.627084ms)
+✔ production classes use one class per file with matching file names (4.920125ms)
+✔ all production imports obey the documented layer directions (8.914125ms)
+✔ box registers independently with a fake host (6.694333ms)
+✔ box propagation, nested motion, grouping, structural protections and undo/redo (10.134584ms)
+✔ subtree collisions, serialization, downgrade, invalid input preserves current drawing (9.143708ms)
+✔ comments, hex colors, empty quotes and escaped quotes tokenize correctly (1.671958ms)
+✔ help works before init; required errors and styles are enforced (6.331375ms)
+✔ all edit commands undo and redo as whole transactions (7.741625ms)
+✔ failed commands preserve document, undo stack, redo stack and io lock (1.555416ms)
+✔ overflow halfway through a composite operation rolls back every child (0.52925ms)
+✔ empty host, missing optional providers and wrong extension results (5.565084ms)
+✔ cross-category staging, bad contract and identical registration name in separate slots (0.858584ms)
+✔ single handler touches both parts then fails, preserving current content and both history branches (15.448583ms)
+✔ invalid decorator prepare (42) rolls back the whole plugin (0.600084ms)
+✔ invalid decorator prepare ("invalid") rolls back the whole plugin (0.392333ms)
+✔ invalid decorator prepare (null) rolls back the whole plugin (0.30925ms)
+✔ invalid decorator prepare (false) rolls back the whole plugin (0.319459ms)
+✔ directory adapter and fake: hidden items, stable sort, empty, unreadable, links (8.34175ms)
+✔ dir alone works before init and retains history and document on success and failure (4.82325ms)
+✔ six concrete shapes implement polymorphic movement, scaling and deep cloning (2.462417ms)
+✔ group uses document order and lowest common parent; nested ungroup restores slots (3.732125ms)
+✔ validation and defensive collections preserve the domain invariants (0.403417ms)
+✔ cross-parent grouping preserves document order and detects descendant cycles (1.141333ms)
+✔ standalone stats with a document double (5.611625ms)
+✔ standalone dir with no editor or builtins (2.006459ms)
+✔ standalone box: handler, defaults and validation without a concrete host (2.610875ms)
+✔ standalone type label needs no box object or second label (0.848792ms)
+✔ standalone saved-state comparison marks ancestors and clears them on undo (14.481334ms)
+✔ star alone: edit, save, modify, undo, redo; ancestor propagation, deletion, isolated instances (28.935792ms)
+✔ box label needs only a type, no box implementation or dirty state (0.158375ms)
+✔ module errors, duplicate, manifest drift and partial activation are isolated in order (21.996083ms)
+✔ code activation also stages, rejects duplicates and closes leaked registration handles (1.054375ms)
+✔ handler conflict, partial failure and compound edit leave undo/redo consistent (2.653083ms)
+✔ front changes ancestor stars and stats order; stats and dir preserve undo/redo in both assemblies (280.501625ms)
+✔ import-only package resolves from the config even when cwd differs; null lists roll back (138.957916ms)
+✔ invalid contributes objects and lists fail, omitted ones default to empty (1.36275ms)
+✔ all 32 subsets: disabled commands, shape, attribute, and both labels (31.0125ms)
+✔ dir sees the very same directory on both launches, before init and after read/save elsewhere (174.223958ms)
+✔ nested box, Unicode, XML escapes, whole-group movement and repeated save (91.873667ms)
+✔ stats only: empty, DFS order, nested containers, no history mutation (5.036125ms)
+✔ auto ids reserve later explicit ids and warnings follow document order (10.468459ms)
+✔ all shapes, hierarchy, styles, ids and XML special characters round-trip (2.641ms)
+✔ translate and uniform scale from the assignment normalize nested coordinates (1.220792ms)
+✔ reader rejects duplicate IDs explicitly (0.52725ms)
+✔ reader rejects bad XML explicitly (0.271083ms)
+✔ reader rejects unknown shape explicitly (0.204708ms)
+✔ reader rejects unknown property explicitly (0.241791ms)
+✔ reader rejects external entities explicitly (0.088209ms)
+✔ reader rejects nonfinite number explicitly (0.244625ms)
+✔ reader rejects negative radius explicitly (0.278875ms)
+✔ reader rejects foreign namespace explicitly (0.125208ms)
+✔ reader rejects mismatched viewport explicitly (0.127959ms)
+✔ reader rejects unsupported transform explicitly (0.170166ms)
+✔ reader rejects unexpected root text explicitly (0.1455ms)
+✔ reader rejects unexpected shape text explicitly (0.171875ms)
+✔ real file save/read, default path, I/O barriers and failed I/O are atomic (8.776291ms)
+✔ cli-1 byte equality, code and config (250.672ms)
+✔ flowchart byte equality, code and config (159.774875ms)
+✔ box byte equality, code and config (161.178334ms)
+✔ extra byte equality, code and config (152.733292ms)
+ℹ tests 65
 ℹ suites 0
-ℹ pass 60
+ℹ pass 65
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1326.200541
+ℹ duration_ms 961.17725
 npm notice run svg-editor-cli@0.1.0 test:svg
 npm notice run npm run build:svg && node --test vscode-svg/outline.test.mjs
 npm notice run svg-editor-cli@0.1.0 build:svg
 npm notice run tsc -p vscode-svg/tsconfig.json
-✔ native outline data: hierarchy, no synthetic ID, exact offsets and live edits (4.098292ms)
-✔ incomplete and invalid XML yield no symbols; next valid edit recovers (0.482209ms)
-✔ source ranges include attributes and closing tags across BOM, CRLF, CDATA and comments (1.094833ms)
-ℹ tests 3
+✔ native outline data: hierarchy, no synthetic ID, exact offsets and live edits (3.88325ms)
+✔ incomplete and invalid XML yield no symbols; next valid edit recovers (0.451792ms)
+✔ source ranges include attributes and closing tags across BOM, CRLF, CDATA and comments (0.801ms)
+✔ a DOCTYPE example in a comment leaves only the real group under svg (0.208583ms)
+✔ an ENTITY example in CDATA leaves the text element without a synthetic ID (0.16075ms)
+✔ box elements retain their XML hierarchy and source ranges with Chinese comments and CRLF (0.378833ms)
+✔ real declarations and incomplete XML clear the outline until the next valid edit (0.2045ms)
+ℹ tests 7
 ℹ suites 0
-ℹ pass 3
+ℹ pass 7
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 82.049917
+ℹ duration_ms 73.374958
 npm notice run svg-editor-cli@0.1.0 test:dsh
 npm notice run npm run build:dsh && node --test dsh-lab-check/check.test.mjs
 npm notice run svg-editor-cli@0.1.0 build:dsh
 npm notice run tsc -p dsh-lab-check/tsconfig.json
-✔ partial checklist: malformed config and links never followed or reproduced (2.829208ms)
-✔ tool registration, cancellation, display and read-only dispatch (2.345333ms)
-✔ invalid module options and enabled flags never count as valid configuration (1.996083ms)
-✔ demo waits for executor readiness independently of unrelated tools (31.714917ms)
-ℹ tests 4
+✔ partial checklist: malformed config and links never followed or reproduced (3.122292ms)
+✔ tool registration, cancellation, display and read-only dispatch (3.320125ms)
+✔ invalid module options and enabled flags never count as valid configuration (2.091708ms)
+✔ demo waits for executor readiness independently of unrelated tools (32.436292ms)
+✔ D: only rule 8 passes with all four VS Code files (3.45725ms)
+✔ D: missing doc/images/explorer.png invalidates rule 8 (3.4915ms)
+✔ D: missing doc/images/outline.png invalidates rule 8 (2.893375ms)
+✔ D: missing vscode-svg/sample/example.svg invalidates rule 8 (2.748834ms)
+✔ D: missing vscode-svg/host-test.log invalidates rule 8 (2.97975ms)
+✔ D demo: remove doc/images/explorer.png from a complete copy (8.568458ms)
+ℹ 交付检查 8/8  [已找到] VS Code 样例、宿主记录与两张截图
+ℹ 交付检查 7/8  [待补] VS Code 样例、宿主记录与两张截图（缺失或不合格：doc/images/explorer.png）
+✔ D demo: remove doc/images/outline.png from a complete copy (7.376833ms)
+ℹ 交付检查 8/8  [已找到] VS Code 样例、宿主记录与两张截图
+ℹ 交付检查 7/8  [待补] VS Code 样例、宿主记录与两张截图（缺失或不合格：doc/images/outline.png）
+✔ D: both missing screenshots are listed together (2.766833ms)
+✔ D: reject fake PNG with a wrong eighth byte (2.658917ms)
+✔ D: reject empty PNG (2.494375ms)
+✔ D: reject PNG one byte over 512 KiB (2.848334ms)
+✔ D: accept exactly 512 KiB with a PNG signature (3.03175ms)
+✔ D: a directory named outline.png is not an image (2.926541ms)
+✔ D: reject a file symlink even if the target is a real PNG (3.127542ms)
+✔ D: reject a symlink in the parent directory of both screenshots (3.519584ms)
+✔ D: removing extra.expected affects only rule 7 (7.548458ms)
+ℹ 交付检查 8/8 -> 交付检查 7/8  [待补] 核心会话输入与预期输出
+ℹ tests 20
 ℹ suites 0
-ℹ pass 4
+ℹ pass 20
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 94.675125
+ℹ duration_ms 162.276459
