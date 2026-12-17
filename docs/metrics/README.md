@@ -8,14 +8,14 @@
 | 装配处 | 1 → 5 | 14 → 195 | 1 → 96 | +95 |
 | 插件 | 0 → 34 | 0 → 425 | 0 → 145 | +145 |
 | VS Code | 0 → 4 | 0 → 115 | 0 → 29 | +29 |
-| DSH | 0 → 3 | 0 → 70 | 0 → 34 | +34 |
+| DSH | 0 → 3 | 0 → 82 | 0 → 41 | +41 |
 | CLI 合计 | 47 → 70 | 1121 → 1546 | 382 → 591 | +209 |
 
 ## 重构后
 
 | 文件 | 范围 | 职责 | 行数 | 圈复杂度 |
 |---|---|---|---:|---:|
-| `dsh-lab-check/src/LabCheck.ts` | DSH | 检查交付文件与链接 | 44 | 29 |
+| `dsh-lab-check/src/LabCheck.ts` | DSH | 检查交付文件与链接 | 56 | 36 |
 | `dsh-lab-check/src/LabTool.ts` | DSH | 在 DSH 注册只读自检工具 | 18 | 4 |
 | `dsh-lab-check/src/index.ts` | DSH | 接入 DSH 工具注册服务 | 8 | 1 |
 | `src/application/Arguments.ts` | 内核 | 校验参数个数与类型 | 16 | 8 |
