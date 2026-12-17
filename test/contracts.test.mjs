@@ -53,3 +53,38 @@ test('single handler touches both parts then fails, preserving current content a
   r('redo');assert.match(r('tree'),/"B"/);r('undo');assert.equal(r('tree'),a);
   r('undo');assert.doesNotMatch(r('tree'),/g#n/);
 });
+
+for (const prepare of [42, 'invalid', null, false]) {
+  test(`invalid decorator prepare (${JSON.stringify(prepare)}) rolls back the whole plugin`, async () => {
+    const registry = await Bootstrap.base(), errors = [];
+    const loader = new PluginLoader(registry, message => errors.push(message));
+    const loadTag = (name, tag) => loader.load({
+      manifest: {name, contributes: {decorators: [name]}},
+      load: async () => ({default: {activate(ctx) {
+        ctx.register('decorators', name, tag);
+      }}})
+    });
+
+    await loadTag('before', {suffix: () => 'before'});
+    await loader.load({
+      manifest: {name: 'bad', contributes: {commands: ['ghost'], decorators: ['bad-label']}},
+      load: async () => ({default: {activate(ctx) {
+        ctx.register('commands', 'ghost', {usage: 'ghost', create: () => ({execute: () => ['ok']})});
+        ctx.register('decorators', 'bad-label', {prepare, suffix: () => ''});
+      }}})
+    });
+    assert.deepEqual(errors, ['error: plugin failed to activate: bad (invalid extension: decorators/bad-label)']);
+
+    let prepared = false;
+    await loadTag('after', {
+      prepare() { prepared = true; },
+      suffix: () => prepared ? 'ready' : 'unprepared'
+    });
+    await loadTag('optional', {prepare: undefined, suffix: () => 'optional'});
+    assert.equal(errors.length, 1);
+    const cli = Bootstrap.interpreter(registry);
+    cli.execute('init');
+    assert.deepEqual(cli.execute('ghost'), ['error: unknown command: ghost']);
+    assert.deepEqual(cli.execute('tree'), ['svg (800x600) before ready optional']);
+  });
+}
